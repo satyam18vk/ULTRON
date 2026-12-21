@@ -1,0 +1,41 @@
+ULTRON Detailed Test Results
+Date: 2026-12-10
+
+1. Project verification
+Command: .venv\Scripts\python.exe verify_project.py
+Working directory: C:\Users\saumy\OneDrive\Documents\ULTRON_COMPLETE_PROJECT\ULTRON
+Actual result: 15 passed in 0.43s
+
+2. Interface mismatch verification
+Command: ChatController.send("hello", session_id="audit-session") with ConversationEngine
+Actual result: Before fix, AttributeError: 'ConversationEngine' object has no attribute 'respond'
+
+3. Mocked AI functional checks
+Command: .venv\Scripts\python.exe C:\Users\saumy\.copilot\session-state\9e97c3a5-3fb9-4afa-8bc3-ab3ea565e54c\files\ultron_audit_checks.py
+Actual result: AI_FUNCTIONAL_MOCK_CHECKS=PASS
+Checks included mock conversation/response flow, history, context, prompt construction, token estimates, unconfigured online state, offline availability state, and invalid router mode.
+
+4. Syntax/import verification
+The verify_project.py run performed compile and import verification for project Python files excluding .venv.
+Actual result: no syntax/import errors prevented pytest execution.
+
+5. Stage 4 offline configuration and status tests
+Cases: MODEL_FILE only; MODEL_PATH only; neither set; invalid path; existing temporary `.gguf`-suffix fixture; mocked runtime/load status.
+Actual result: 5 passed. The fixture contains placeholder bytes and is not a genuine GGUF model.
+
+6. Stage 4 routing tests
+Cases: internet available/unavailable selection; connectivity change after initialization; missing online configuration; missing offline model; mocked online network failure; no automatic offline fallback; operational status requires successful model load.
+Actual result: 8 passed. No live connectivity or API request was made.
+
+7. Stage 4 complete test suite
+Requested `.venv\Scripts\python.exe verify_project.py`: NOT RUN; `.venv\Scripts\python.exe` is absent.
+Equivalent system-Python `verify_project.py` run with temporary pytest 9.2.0: 27 passed in 0.95s.
+Requested `.venv\Scripts\python.exe -m pytest -v`: NOT RUN for the same missing-interpreter reason.
+Equivalent system-Python `-m pytest -v`: 27 passed in 0.63s.
+System-Python unittest discovery: 27 tests passed.
+
+The earlier reports recorded 15 tests before Stage 3 and 17 after Stage 3. Stage 3 added two net tests by replacing one AUTO-mode test with three routing tests. Stage 4 added ten tests, producing the current 27-test suite. An initial unfiltered pytest invocation collected three historical tests from the backup; after retaining that backup with a `.py.backup` extension, the clean run collected 27.
+
+No real GGUF model, llama-cpp runtime, live provider, paid API request, or model download was used.
+
+No real API calls or paid model requests were made.

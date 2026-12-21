@@ -1,0 +1,24 @@
+"""Shared constants used throughout ULTRON."""
+
+APP_NAME = "ULTRON"
+APP_VERSION = "1.0.0"
+
+PLATFORM_WINDOWS = "windows"
+PLATFORM_ANDROID = "android"
+PLATFORM_UNKNOWN = "unknown"
+
+AI_MODE_AUTO = "auto"
+AI_MODE_ONLINE = "online"
+AI_MODE_OFFLINE = "offline"
+
+ACCESS_MODE_NORMAL = "normal"
+ACCESS_MODE_OWNER = "owner"
+ACCESS_MODE_SECRET = "secret"
+
+LANGUAGE_ENGLISH = "en"
+LANGUAGE_HINDI = "hi"
+SUPPORTED_LANGUAGES = ("en", "hi")
+
+DEFAULT_MAX_HISTORY = 20
+DEFAULT_REQUEST_TIMEOUT = 30
+DEFAULT_LOG_LEVEL = "INFO"

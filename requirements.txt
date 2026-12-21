@@ -1,0 +1,9 @@
+# ULTRON core and AI
+google-genai
+
+# Website backend
+fastapi
+uvicorn[standard]
+
+# Testing
+pytest>=8.0,<10.0

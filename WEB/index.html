@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d18"><title>ULTRON — AI Interface</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">U</div><div><strong>ULTRON</strong><small>PERSONAL AI SYSTEM</small></div></div>
+      <button id="newChat" class="new-chat">＋ <span>New conversation</span></button>
+      <div class="side-label">SYSTEM</div>
+      <div class="status-card"><span class="pulse" id="pulse"></span><div><strong id="mode">Checking system</strong><small id="providerStatus">Connecting to AI engine…</small></div></div>
+      <div class="sidebar-bottom"><span class="tiny-dot"></span> LOCAL INTERFACE <span class="version">v1.0</span></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="mobile-brand">◈ ULTRON</div><div class="top-status"><span class="tiny-dot"></span> PRIVATE LOCAL SESSION</div></header>
+      <section class="conversation" id="conversation">
+        <div class="welcome" id="welcome">
+          <div class="orb"><div class="orb-core"></div></div>
+          <div class="eyebrow">YOUR AI SYSTEM IS READY</div>
+          <h1>How can I help<br><span>you today?</span></h1>
+          <p>I'm ULTRON. Send a message to start a conversation with your existing AI engine.</p>
+          <div class="suggestions"><button class="suggestion">Introduce yourself</button><button class="suggestion">Explain how you work</button><button class="suggestion">Help me plan a project</button></div>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+      </section>
+      <footer class="composer-wrap"><form id="chatForm" class="composer"><textarea id="messageInput" rows="1" maxlength="8000" placeholder="Message ULTRON…" aria-label="Message ULTRON"></textarea><button id="sendButton" type="submit" aria-label="Send message">↑</button></form><div class="disclaimer">ULTRON can make mistakes. Check important information.</div></footer>
+    </main>
+  </div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
